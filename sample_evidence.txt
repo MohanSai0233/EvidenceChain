@@ -1,0 +1,3 @@
+EvidenceChain demonstration.
+Synthetic evidence record.
+Case: CASE-2026-001

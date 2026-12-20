@@ -1,0 +1,46 @@
+EvidenceChain - Local Developer Requirements
+============================================
+
+This is a JavaScript/React project, not a Python project. This file is a
+setup checklist; npm installs dependencies from package.json and
+package-lock.json.
+
+Prerequisites
+-------------
+- Node.js 20.19+ or 22.12+
+- npm (included with Node.js)
+- A Supabase project configured with this app's database tables and RPCs
+
+Direct application stack
+------------------------
+- React and React DOM
+- React Router DOM
+- Supabase JavaScript client
+- Tailwind CSS and its Vite plugin
+- Vite and the React plugin
+
+Run locally
+-----------
+1. Open a terminal in the project folder.
+2. Install the exact locked dependency versions:
+
+   npm ci
+
+3. Create .env.local in the project root and add your Supabase project values:
+
+   VITE_SUPABASE_URL=your_supabase_project_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_publishable_or_anon_key
+
+4. Start the development server:
+
+   npm run dev
+
+5. Open the local URL printed by Vite (usually http://localhost:5173).
+
+Optional project checks
+-----------------------
+   npm run build
+   npm run lint
+
+Never put a Supabase service-role key in this browser app. Each developer
+should configure their own .env.local; it is ignored by Git.

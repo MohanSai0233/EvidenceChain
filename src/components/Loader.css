@@ -1,0 +1,113 @@
+/* Adapted from Uiverse.io by Vosoone - https://uiverse.io/Vosoone/smooth-penguin-53
+   MIT License, Copyright (c) Vosoone (Vosoone) */
+.app-loader {
+  display: grid;
+  min-height: 100vh;
+  width: 100%;
+  place-items: center;
+  overflow: hidden;
+  background: #020617;
+  padding: 1rem;
+}
+
+.evidence-loader .ev-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.evidence-loader .ev-loader {
+  width: min(100%, 800px);
+  margin-inline: auto;
+}
+
+.chip-loader {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.evidence-loader .ev-trace-bg {
+  fill: none;
+  stroke: #333;
+  stroke-width: 1.8;
+}
+
+.evidence-loader .ev-trace-in,
+.evidence-loader .ev-trace-out {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-dasharray: 40 400;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation-duration: 3s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.9, 1);
+  animation-iteration-count: infinite;
+}
+
+.evidence-loader .ev-trace-in {
+  stroke-dashoffset: 438;
+  animation-name: ev-flow-in;
+}
+
+.evidence-loader .ev-trace-out {
+  stroke-dashoffset: 0;
+  animation-name: ev-flow-out;
+}
+
+.evidence-loader .ev-yellow {
+  color: #ffea00;
+  stroke: #ffea00;
+}
+
+.evidence-loader .ev-blue {
+  color: #00ccff;
+  stroke: #00ccff;
+}
+
+.evidence-loader .ev-green {
+  color: #00ff15;
+  stroke: #00ff15;
+}
+
+.evidence-loader .ev-purple {
+  color: #9900ff;
+  stroke: #9900ff;
+}
+
+.evidence-loader .ev-red {
+  color: #ff3300;
+  stroke: #ff3300;
+}
+
+.loader-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes ev-flow-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ev-flow-out {
+  to {
+    stroke-dashoffset: 438;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evidence-loader .ev-trace-in,
+  .evidence-loader .ev-trace-out {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+}
